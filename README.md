@@ -207,7 +207,7 @@ The API was successfully tested inside the running Docker container.
 ### 1. Clone the repository
 
 ```bash
-git clone <https://github.com/HARI-MANASA-DV>
+git clone https://github.com/HARI-MANASA-DV/customer-churn-prediction.git
 cd customer-churn-prediction
 ```
 
