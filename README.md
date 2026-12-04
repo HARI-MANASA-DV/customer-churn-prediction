@@ -4,7 +4,17 @@
 
 Customer churn is a major challenge for subscription-based businesses. This project uses machine learning to identify customers who are likely to discontinue their services.
 
-The project follows an end-to-end machine learning workflow, including data inspection, cleaning, exploratory data analysis, preprocessing, model training, evaluation, decision threshold tuning, model explainability, API development, and Docker deployment.
+This end-to-end machine learning project covers data inspection, cleaning, exploratory data analysis, preprocessing, model training, evaluation, decision threshold tuning, model explainability, API development, frontend integration, Docker containerization, and cloud deployment.
+
+## Live Demo
+
+- **Frontend Application:** [Customer Churn Prediction](https://customer-churn-prediction-1-as24.onrender.com)
+- **Backend API:** [Customer Churn Prediction API](https://customer-churn-prediction-vf9a.onrender.com)
+- **Interactive API Documentation:** [Swagger UI](https://customer-churn-prediction-vf9a.onrender.com/docs)
+
+The frontend allows users to enter customer details and receive churn predictions with churn probability and decision threshold information.
+
+*Note: The application is hosted on Render's free tier. The first request after inactivity may take some time while the service starts.*
 
 ## Objectives
 
@@ -12,8 +22,10 @@ The project follows an end-to-end machine learning workflow, including data insp
 - Build and compare machine learning classification models.
 - Improve churn detection using decision threshold tuning.
 - Interpret model predictions using SHAP.
-- Deploy the trained model through a FastAPI application.
+- Develop a REST API using FastAPI.
+- Build a web-based frontend for customer churn prediction.
 - Containerize the application using Docker.
+- Deploy the application on Render.
 
 ## Dataset
 
@@ -35,8 +47,11 @@ The dataset contains customer demographics, subscribed services, contract detail
 - **Machine Learning:** Scikit-learn
 - **Model Explainability:** SHAP
 - **API Development:** FastAPI, Uvicorn
+- **Frontend:** HTML, CSS, JavaScript
 - **Model Serialization:** Joblib
 - **Containerization:** Docker
+- **Cloud Deployment:** Render
+- **Version Control:** Git, GitHub
 
 ## Project Structure
 
@@ -79,6 +94,11 @@ customer-churn-prediction/
 │   ├── shap_summary.png
 │   └── shap_feature_importance.png
 │
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
 ├── .gitignore
 ├── Dockerfile
 ├── requirements.txt
@@ -92,8 +112,8 @@ customer-churn-prediction/
 - Inspected dataset structure, data types, and missing values.
 - Converted `TotalCharges` into numeric format.
 - Identified 11 missing values in `TotalCharges`.
-- Replaced the missing values with zero because the affected customers had zero tenure.
-- Checked for and removed duplicate records.
+- Replaced missing values with zero because the affected customers had zero tenure.
+- Checked for duplicate records.
 
 ### 2. Exploratory Data Analysis (EDA)
 
@@ -129,9 +149,9 @@ Logistic Regression performed better across the evaluated baseline metrics and w
 
 The default classification threshold of 0.50 was adjusted to 0.38 to improve churn detection.
 
-The threshold of 0.38 was selected using validation data, and the final performance was measured on a separate held-out test dataset.
+The threshold was selected using validation data, and final performance was measured on a separate held-out test dataset.
 
-**Model performance comparison:**
+**Model Performance Comparison**
 
 | Metric | Baseline (0.50) | Tuned (0.38) |
 |---|---:|---:|
@@ -154,13 +174,13 @@ Generated visualizations:
 - SHAP summary plot
 - SHAP feature importance plot
 
-These visualizations help interpret how different customer attributes contribute to the model's predictions.
+These visualizations help interpret how different customer attributes contribute to model predictions.
 
 ### 7. API Development
 
 Developed a REST API using FastAPI to serve customer churn predictions.
 
-**API Endpoints:**
+**API Endpoints**
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -174,44 +194,57 @@ The prediction endpoint accepts customer information and returns:
 - Churn probability
 - Decision threshold
 
-Interactive API documentation is available through Swagger UI at:
+Interactive API documentation is available through Swagger UI:
 
-`http://localhost:8000/docs`
+[https://customer-churn-prediction-vf9a.onrender.com/docs](https://customer-churn-prediction-vf9a.onrender.com/docs)
 
-### 8. Docker Deployment
+### 8. Frontend Development
 
-Created a Docker image to package the API application, dependencies, and trained model.
+Developed a responsive web interface using HTML, CSS, and JavaScript.
 
-The container exposes port `8000`.
+**Frontend functionality includes:**
 
-**Build the Docker image:**
+- Customer information input form.
+- Integration with the FastAPI prediction endpoint.
+- Display of churn prediction results.
+- Churn probability visualization.
+- Loading indicators and error handling.
+
+### 9. Docker Containerization and Deployment
+
+- Created a Docker image to package the API application, dependencies, and trained model.
+- Exposed port `8000` for the API.
+- Built and tested the Docker container locally.
+- Deployed the backend as a Render Web Service.
+- Deployed the frontend separately as a Render Static Site.
+- Integrated the frontend with the deployed backend API.
+
+**Build the Docker image**
 
 ```bash
 docker build -t customer-churn-api .
 ```
 
-**Run the Docker container:**
+**Run the Docker container**
 
 ```bash
 docker run -d -p 8000:8000 --name customer-churn-container customer-churn-api
 ```
 
-Access the API documentation:
+Access the local API documentation:
 
 `http://localhost:8000/docs`
 
-The API was successfully tested inside the running Docker container.
-
 ## How to Run Locally
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/HARI-MANASA-DV/customer-churn-prediction.git
 cd customer-churn-prediction
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Create and Activate a Virtual Environment
 
 For Windows PowerShell:
 
@@ -220,7 +253,7 @@ python -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -232,9 +265,15 @@ pip install -r requirements.txt
 python -m uvicorn app.main:app --reload
 ```
 
-Open the following URL to access the interactive API documentation:
+Open the API documentation:
 
 `http://localhost:8000/docs`
+
+### 5. Open the Frontend
+
+Open `frontend/index.html` in your web browser.
+
+The frontend currently connects to the deployed Render backend API.
 
 ## Key Results
 
@@ -244,7 +283,9 @@ Open the following URL to access the interactive API documentation:
 - Improved churn recall from 55.88% to 68.72% through decision threshold tuning.
 - Applied SHAP for model interpretability.
 - Developed a REST API using FastAPI.
-- Successfully containerized and tested the API using Docker.
+- Built a responsive frontend using HTML, CSS, and JavaScript.
+- Containerized the API using Docker.
+- Deployed the frontend and backend on Render.
 
 ## Future Improvements
 
@@ -252,4 +293,10 @@ Open the following URL to access the interactive API documentation:
 - Perform more extensive hyperparameter optimization.
 - Monitor model performance on new customer data.
 - Add automated testing and continuous integration.
-- Deploy the API to a cloud platform.
+- Improve frontend functionality and user experience.
+- Implement production-grade security and monitoring.
+
+## Author
+
+**GitHub:** [HARI-MANASA-DV](https://github.com/HARI-MANASA-DV)
+
