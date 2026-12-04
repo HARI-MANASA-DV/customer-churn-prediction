@@ -5,6 +5,7 @@ import json
 import joblib
 import pandas as pd
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -19,6 +20,15 @@ app = FastAPI(
     title="Customer Churn Prediction API",
     description="Predict whether a customer is likely to churn.",
     version="1.0.0"
+)
+
+# Enable CORS for frontend communication
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
@@ -46,7 +56,9 @@ class CustomerData(BaseModel):
 
 @app.get("/")
 def home():
-    return {"message": "Customer Churn Prediction API is running"}
+    return {
+        "message": "Customer Churn Prediction API is running"
+    }
 
 
 @app.post("/predict")
